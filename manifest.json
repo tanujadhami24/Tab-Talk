@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Video Voice Controller",
+  "version": "1.0",
+  "description": "Control videos using voice commands!",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.instagram.com/*",
+    "https://www.geeksforgeeks.org/*",
+    "https://leetcode.com/*",
+    "https://github.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
